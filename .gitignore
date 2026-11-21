@@ -1,0 +1,16 @@
+# Java compiled files
+*.class
+backend/out/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

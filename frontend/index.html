@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>FinTrack</h2>
+            <p>Personal Finance Manager</p>
+        </div>
+        
+        <nav>
+    <button class="nav-link active" data-screen="dashboard">
+        🏠 Dashboard
+    </button>
+
+    <button class="nav-link" data-screen="add-transaction">
+        ➕ Add Transaction
+    </button>
+
+    <button class="nav-link" data-screen="history">
+        📋 Transaction History
+    </button>
+
+    <button class="nav-link" data-screen="budget">
+        🎯 Budget Planner
+    </button>
+
+    <button class="nav-link" data-screen="reports">
+        📊 Reports & Analytics
+    </button>
+
+    <button class="nav-link" data-screen="settings">
+        ⚙️ Settings
+    </button>
+</nav>
+
+        <div class="sidebar-footer">
+            <p>Manage money. Build better habits.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Website Content -->
+    <main class="main-content">
+
+        <!-- Dashboard Screen -->
+        <section id="dashboard" class="screen active">
+            <header>
+                <h1>Dashboard</h1>
+                <p>Welcome to your personal finance overview.</p>
+            </header>
+
+            <div class="summary-cards">
+
+                <div class="summary-card">
+    <div class="card-heading">
+        <span class="card-icon">💰</span>
+        <h3>Total Balance</h3>
+    </div>
+    <p id="total-balance">₹0.00</p>
+</div>
+
+<div class="summary-card">
+    <div class="card-heading">
+        <span class="card-icon">💵</span>
+        <h3>Total Income</h3>
+    </div>
+    <p id="total-income">₹0.00</p>
+</div>
+
+<div class="summary-card">
+    <div class="card-heading">
+        <span class="card-icon">💸</span>
+        <h3>Total Expenses</h3>
+    </div>
+    <p id="total-expenses">₹0.00</p>
+</div>
+
+<div class="summary-card">
+    <div class="card-heading">
+        <span class="card-icon">🎯</span>
+        <h3>Total Savings</h3>
+    </div>
+    <p id="total-savings">₹0.00</p>
+</div>
+
+            </div>
+
+            <div>
+
+    <h2>📋 Recent Transactions</h2>
+    <p style="margin-bottom: 25px;">Your latest financial activities.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody id="recent-transactions-body">
+                <tr>
+                    <td colspan="5">No transactions yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+        </section>
+
+
+        <!-- Add Transaction Screen -->
+        <section id="add-transaction" class="screen">
+
+        <header class="topbar">
+        <div>
+            <h1>Add Transaction</h1>
+            <p>Record and manage your income and expenses.</p>
+        </div>
+    </header>
+
+    <form id="transaction-form" class="form-container panel">
+
+        <h2>Transaction Details</h2>
+
+        <div class="form-group">
+            <label for="transaction-type">Transaction Type</label>
+            <select id="transaction-type" required>
+                <option value="EXPENSE">💸Expense</option>
+                <option value="INCOME">💰Income</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="amount">Amount (₹)</label>
+            <input
+                type="number"
+                id="amount"
+                min="0.01"
+                step="0.01"
+                placeholder="Enter amount"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Education</option>
+                <option>Health</option>
+                <option>Salary</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="transaction-date">Date</label>
+            <input type="date" id="transaction-date" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <input
+                type="text"
+                id="description"
+                placeholder="What was this transaction for?"
+            >
+        </div>
+
+        <button type="submit" class="primary-button">
+            Save Transaction
+        </button>
+
+    </form>
+
+</section>
+
+
+        <!-- Transaction History Screen -->
+        <section id="history" class="screen">
+            <header>
+                <h1>Transaction History</h1>
+                <p>View and manage your financial activities.</p>
+            </header>
+
+            <input type="search" id="search-transaction"
+                   placeholder="Search transactions...">
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transaction-list">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- Budget Planner Screen -->
+        <section id="budget" class="screen">
+            <header>
+                <h1>Budget Planner</h1>
+                <p>Plan your monthly spending.</p>
+            </header>
+
+            <div class="dashboard-panel">
+
+    <h2>Set Monthly Budget</h2>
+
+    <form id="budget-form">
+
+        <div class="form-group">
+            <label for="monthly-budget-input">
+                Monthly Spending Limit (₹)
+            </label>
+
+            <input
+                type="number"
+                id="monthly-budget-input"
+                min="1"
+                step="0.01"
+                placeholder="Enter your monthly budget"
+                required
+            >
+        </div>
+
+        <button type="submit" class="primary-button">
+            Save Budget
+        </button>
+
+    </form>
+
+    <div class="budget-summary">
+
+        <h2>Budget Overview</h2>
+
+        <p>Monthly Budget: <strong id="budget-limit">₹0.00</strong></p>
+
+        <p>Total Spent: <strong id="budget-spent">₹0.00</strong></p>
+
+        <p>Remaining Budget: <strong id="budget-remaining">₹0.00</strong></p>
+
+        <p>Budget Used: <strong id="budget-percentage">0%</strong></p>
+
+    </div>
+
+</div>
+        </section>
+
+
+        <!-- Reports Screen -->
+        <section id="reports" class="screen">
+
+    <header>
+        <h1>Reports & Analytics</h1>
+        <p>Understand your spending patterns.</p>
+    </header>
+
+    <!-- Financial Summary -->
+    <div class="summary-cards">
+
+        <div class="summary-card">
+            <div class="card-heading">
+                <span class="card-icon">💰</span>
+                <h3>Total Income</h3>
+            </div>
+            <p id="report-income">₹0.00</p>
+        </div>
+
+        <div class="summary-card">
+            <div class="card-heading">
+                <span class="card-icon">💸</span>
+                <h3>Total Expenses</h3>
+            </div>
+            <p id="report-expenses">₹0.00</p>
+        </div>
+
+        <div class="summary-card">
+            <div class="card-heading">
+                <span class="card-icon">💎</span>
+                <h3>Net Savings</h3>
+            </div>
+            <p id="report-savings">₹0.00</p>
+        </div>
+
+    </div>
+
+    <!-- Income and Expense Comparison -->
+    <div class="dashboard-panel">
+
+        <h2>Income vs Expenses</h2>
+        <p>Compare your total income and expenses.</p>
+
+        <div id="income-expense-chart"></div>
+
+    </div>
+
+    <!-- Category-wise Expenses -->
+    <div class="dashboard-panel">
+
+        <h2>Category-wise Expenses</h2>
+        <p>Understand where your money is being spent.</p>
+
+        <div id="category-expense-chart"></div>
+
+    </div>
+
+</section>
+        <!-- Settings Screen -->
+<section id="settings" class="screen">
+
+    <header>
+        <h1>Settings</h1>
+        <p>Manage your application preferences.</p>
+    </header>
+
+    <!-- Profile Settings -->
+    <div class="dashboard-panel">
+
+        <h2>👤 Profile Settings</h2>
+
+        <div class="form-group">
+            <label for="profile-name">Your Name</label>
+            <input
+                type="text"
+                id="profile-name"
+                placeholder="Enter your name"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="profile-email">Email Address</label>
+            <input
+                type="email"
+                id="profile-email"
+                placeholder="Enter your email address"
+            >
+        </div>
+
+        <button type="button" id="save-profile"
+                class="primary-button">
+            Save Profile
+        </button>
+
+    </div>
+
+    <!-- Application Preferences -->
+    <div class="dashboard-panel">
+
+        <h2>⚙️ Application Preferences</h2>
+
+        <div class="form-group">
+            <label for="currency-setting">Currency</label>
+            <select id="currency-setting">
+                <option value="INR">Indian Rupee (₹)</option>
+                <option value="USD">US Dollar ($)</option>
+                <option value="EUR">Euro (€)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="date-format">Date Format</label>
+            <select id="date-format">
+                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                <option value="DD-MM-YYYY">DD-MM-YYYY</option>
+                <option value="MM-DD-YYYY">MM-DD-YYYY</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- About Application -->
+    <div class="dashboard-panel">
+
+        <h2>ℹ️ About Application</h2>
+
+        <p><strong>Application:</strong> Personal Finance Manager</p>
+        <p><strong>Version:</strong> 1.0</p>
+        <p>Manage your income, expenses and monthly budgets efficiently.</p>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

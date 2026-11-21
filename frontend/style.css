@@ -1,0 +1,508 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #F7FAF7;
+    --surface: #FFFFFF;
+    --navy: #14532D;
+    --navy-light: #166534;
+    --text: #26352B;
+    --muted: #788579;
+    --border: #E1E9E1;
+    --primary: #6D28D9;
+    --primary-hover: #5B21B6;
+    --teal: #168B83;
+    --green: #23865B;
+    --red: #C6535B;
+    --shadow: 0 5px 20px rgba(20, 83, 45, 0.07);
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: var(--navy);
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 5px 12px 35px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-link {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #c5d0df;
+    padding: 13px 15px;
+    border-radius: 9px;
+    text-align: left;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--navy-light);
+    color: white;
+}
+
+/* Main area */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    color: var(--navy);
+    font-size: 27px;
+}
+
+.topbar p {
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 14px;
+}
+
+/* Screens */
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Cards */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card,
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.card h2 {
+    font-size: 25px;
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+
+.card.balance {
+    border-top: 4px solid var(--primary);
+}
+
+.card.income {
+    border-top: 4px solid var(--green);
+}
+
+.card.expense {
+    border-top: 4px solid var(--red);
+}
+
+.card.savings {
+    border-top: 4px solid var(--teal);
+}
+
+/* Panels */
+
+.panel {
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    font-size: 19px;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+/* Forms */
+
+.form-container {
+    max-width: 650px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(49, 91, 150, 0.1);
+}
+
+.primary-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: 600;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.18);
+    cursor:pointer;
+}
+
+.primary-button:hover {
+    background: var(--primary-hover);
+}
+
+/* Tables */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    color: var(--navy);
+    background: #f3f6fa;
+    font-weight: 700;
+}
+
+td {
+    color: var(--text);
+}
+
+tr:hover td {
+    background: #fafbfd;
+}
+
+/* Search */
+
+.search-input {
+    width: 100%;
+    max-width: 350px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+/* Responsive design */
+
+@media (max-width: 1050px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo {
+        padding: 5px 8px 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .nav-link {
+        width: auto;
+        white-space: nowrap;
+        padding: 10px 13px;
+    }
+
+    .main-content {
+        padding: 20px 14px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .summary-grid {
+        gap: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}/* FinTrack - Violet and Gold Design Refinements */
+
+.logo h2 {
+    color: #F0C75E;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.logo p {
+    color: #E5EDE6;
+    font-size: 14px;
+}
+
+.nav-link {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 15px;
+    margin-bottom: 5px;
+    text-align: left;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #8221b6;
+    color: #FFFFFF;
+}
+
+.primary-button {
+    background: #8221b6;
+    color: #FFFFFF;
+}
+
+.primary-button:hover {
+    background: #8221b6;
+}
+
+.card {
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E1E9E1;
+}
+/* Permanent side-by-side application layout */
+
+body {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: #F7FAF7;
+}
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+}
+
+.screen.active {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    width: calc(100% - 250px);
+}
+
+/* Keep the layout usable on mobile */
+
+@media (max-width: 700px) {
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+        height: auto;
+        position: relative;
+    }
+
+    .screen.active {
+        width: 100%;
+        padding: 20px 14px;
+    }
+}
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.card-icon {
+    font-size: 24px;
+}
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 23px;
+    margin-top: 20px;
+    margin-bottom: 35px;
+}
+.summary-card
+ h3 {
+    color: #526354;
+    font-size: 15px;
+    margin: 0;
+}
+
+.summary-card p {
+    color: #14532D;
+    font-size: 25px;
+    font-weight: 700;
+}
+/* Reports and Analytics Charts */
+
+#income-expense-chart,
+#category-expense-chart {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    min-height: 100px;
+}
+
+.chart-item {
+    margin-bottom: 22px;
+}
+
+.chart-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.chart-track {
+    width: 100%;
+    height: 16px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.income-fill {
+    background: #16a34a;
+}
+
+.expense-fill {
+    background: #ef4444;
+}
+
+.category-fill {
+    background: #6366f1;
+}
