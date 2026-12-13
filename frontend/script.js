@@ -30,7 +30,7 @@ navigationButtons.forEach((button) => {
 });
 // Personal Finance Manager - Backend API
 
-const API_URL = "http://localhost:8080/api/transactions";
+const API_URL = "/api/transactions";
 
 console.log("Personal Finance Manager API is connected!");
 // Test backend connection
@@ -374,7 +374,7 @@ navigationButtons.forEach((button) => {
 // Load recent transactions when website opens
 displayRecentTransactions();
 //Budget API URL
-const BUDGET_API_URL="http:localhost:8080/api/budget";
+const BUDGET_API_URL="/api/budget";
 // Save monthly budget
 
 const budgetForm = document.getElementById("budget-form");
