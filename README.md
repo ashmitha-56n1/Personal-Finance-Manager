@@ -1,6 +1,10 @@
 # Personal Finance Manager
 
-A web-based application designed to help users manage their personal finances efficiently.
+A web-based application designed to help users manage their personal finances efficiently. It provides a simple and user-friendly interface to track income, expenses, monthly budgets, and financial summaries.
+
+## Live Application
+
+**Live Demo:** https://personal-finance-manager-4atk.onrender.com
 
 ## Features
 
@@ -21,11 +25,15 @@ A web-based application designed to help users manage their personal finances ef
 
 ### Backend
 - Core Java
-- Java HTTP Server
+- Java Built-in HTTP Server
 - JDBC
 
 ### Database
-- MySQL
+- TiDB Cloud (MySQL-compatible database)
+
+### Deployment
+- Render
+- Docker
 
 ### Development Tools
 - Visual Studio Code
@@ -34,14 +42,41 @@ A web-based application designed to help users manage their personal finances ef
 
 ## Project Structure
 
-- frontend – User interface
-- backend – Java backend and database connectivity
-- database – Database scripts
+```text
+Personal_Finance_Manager/
+│
+├── frontend/       # User interface
+├── backend/        # Java backend and database connectivity
+├── database/       # Database schema and SQL scripts
+├── Dockerfile      # Deployment configuration
+├── README.md       # Project documentation
+└── .gitignore
+```
 
-## Application Name
+## Database
 
-Personal Finance Manager
+Database Name: `Personal_Finance_Manager_db`
 
-## Version
+Main tables:
+- `transactions`
+- `monthly_budget`
 
-1.0
+## Application Details
+
+**Application Name:** Personal Finance Manager
+
+**Version:** 1.0
+
+**Architecture:** HTML/CSS/JavaScript + Core Java + JDBC + MySQL-compatible database
+
+## Deployment
+
+The application is deployed using Render, with TiDB Cloud as the hosted database.
+
+**Note:** The application uses free-tier hosting, so the first request after a period of inactivity may take some time to load.
+
+## Future Enhancements
+
+- Improved financial reports
+- Additional budget management features
+- Enhanced user experience
